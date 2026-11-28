@@ -55,6 +55,7 @@ $routes = [
     ['GET', '/registrieren', 'register_form'],
     ['POST', '/registrieren', 'register_submit'],
     ['GET', '/d/([a-z0-9]{6,32})', 'public_dashboard'],
+    ['GET', '/d/([a-z0-9]{6,32})/manifest\.webmanifest', 'public_dashboard_manifest'],
     ['GET', '/klasse/([a-z0-9]{6,32})', 'public_class'],
 
     // Konto (alle Rollen)

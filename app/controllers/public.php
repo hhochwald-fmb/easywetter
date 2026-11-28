@@ -193,7 +193,8 @@ function account_profile(): never
 
 // ---------- Öffentliche Ansichten ----------
 
-function public_dashboard(string $slug): never
+/** Gruppe eines öffentlichen Dashboards – oder 404, wenn es das nicht (mehr) öffentlich gibt. */
+function public_dashboard_group(string $slug): array
 {
     $g = Db::one(
         "SELECT u.* FROM dashboards d
@@ -205,6 +206,12 @@ function public_dashboard(string $slug): never
     if (!$g) {
         abort(404, 'Dieses Dashboard gibt es nicht oder es ist nicht (mehr) öffentlich.');
     }
+    return $g;
+}
+
+function public_dashboard(string $slug): never
+{
+    $g = public_dashboard_group($slug);
     $dash = Dashboard::load($g);
     view('group/dashboard', [
         'title' => $dash['config']['title'],
@@ -213,7 +220,40 @@ function public_dashboard(string $slug): never
         'dataUrl' => url('api/v1/data') . '?slug=' . rawurlencode($slug),
         'public' => true,
         'allowFraming' => true,
+        // Eigenes Manifest, damit „Zum Home-Bildschirm“ dieses Dashboard öffnet und nicht die Startseite
+        'webApp' => [
+            'manifest' => url('d/' . $slug . '/manifest.webmanifest'),
+            'title' => $dash['config']['title'],
+        ],
     ], 'layout_dash');
+}
+
+/** Web-App-Manifest für genau ein öffentliches Dashboard (start_url = Dashboard statt Startseite). */
+function public_dashboard_manifest(string $slug): never
+{
+    $g = public_dashboard_group($slug);
+    $title = (string) Dashboard::load($g)['config']['title'];
+    $start = url('d/' . $slug);
+    $manifest = [
+        'name' => $title,
+        'short_name' => mb_strlen($title) > 12 ? rtrim(mb_substr($title, 0, 11)) . '…' : $title,
+        'description' => 'Wetterstationen im Unterricht',
+        'id' => $start,
+        'start_url' => $start,
+        'scope' => $start,
+        'display' => 'standalone',
+        'background_color' => '#0f172a',
+        'theme_color' => '#4f46e5',
+        'icons' => [
+            ['src' => url('assets/icon-192.png'), 'sizes' => '192x192', 'type' => 'image/png'],
+            ['src' => url('assets/icon-512.png'), 'sizes' => '512x512', 'type' => 'image/png'],
+        ],
+    ];
+    header('Content-Type: application/manifest+json; charset=utf-8');
+    header('Cache-Control: no-cache');
+    header('X-Content-Type-Options: nosniff');
+    echo json_encode($manifest, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    exit;
 }
 
 function public_class(string $slug): never
