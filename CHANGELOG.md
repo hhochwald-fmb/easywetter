@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.0.7
+- Dashboards aktualisieren die Messwerte sofort, wenn man zurückkehrt (Tab-Wechsel, Home-Bildschirm-App öffnen, Bildschirm entsperren) – statt bis zum nächsten Intervall alte Werte zu zeigen
+
 ## 2.0.6
 - Öffentliche Dashboards lassen sich auf dem iPhone/iPad per „Teilen → Zum Home-Bildschirm“ als eigene App ablegen: Das Symbol öffnet jetzt direkt das Dashboard statt der Startseite und trägt dessen Titel
 - Jedes öffentliche Dashboard hat dafür ein eigenes Web-App-Manifest unter /d/<slug>/manifest.webmanifest
