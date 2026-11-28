@@ -598,6 +598,24 @@
     });
   }
 
-  load();
-  setInterval(function () { if (!document.hidden) load(); }, Math.max(30, config.refresh || 60) * 1000);
+  var interval = Math.max(30, config.refresh || 60) * 1000;
+  var lastLoad = 0;
+  var loading = false;
+  function refresh() {
+    if (loading) return;
+    loading = true;
+    lastLoad = Date.now();
+    load().then(function () { loading = false; }, function () { loading = false; });
+  }
+  function refreshIfStale() {
+    // Nach dem Zurückkehren (Tab-Wechsel, Home-Bildschirm-App, Bildschirm entsperrt) sofort aktualisieren,
+    // statt bis zum nächsten Intervall alte Werte zu zeigen
+    if (!document.hidden && Date.now() - lastLoad > 10000) refresh();
+  }
+
+  refresh();
+  setInterval(function () { if (!document.hidden) refresh(); }, interval);
+  document.addEventListener('visibilitychange', refreshIfStale);
+  window.addEventListener('pageshow', function (e) { if (e.persisted) refreshIfStale(); });
+  window.addEventListener('focus', refreshIfStale);
 })();
