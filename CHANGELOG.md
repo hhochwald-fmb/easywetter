@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.6
+- Öffentliche Dashboards lassen sich auf dem iPhone/iPad per „Teilen → Zum Home-Bildschirm“ als eigene App ablegen: Das Symbol öffnet jetzt direkt das Dashboard statt der Startseite und trägt dessen Titel
+- Jedes öffentliche Dashboard hat dafür ein eigenes Web-App-Manifest unter /d/<slug>/manifest.webmanifest
+
 ## 2.0.5
 - Höhe über dem Meer ist jetzt eine Eigenschaft der Station (Stationen-Seite → Stift bzw. beim Anlegen) und gilt für alle Bausteine
 - Neue Option „Auf Meereshöhe umrechnen“ für Luftdruck in Wert, Zeiger, Verlauf und Min/Max – passend zum Wetterbericht (bei neuen Luftdruck-Bausteinen standardmäßig an)
